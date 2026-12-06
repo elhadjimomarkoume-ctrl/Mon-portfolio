@@ -115,6 +115,14 @@ section{padding:7rem 0;position:relative}
 .section-title h2::after{content:'';display:block;width:90px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--sky));margin:1.1rem auto 0;transform:scaleX(0);transition:transform 1s var(--ease) .3s}
 .section-title.in h2::after{transform:scaleX(1)}
 .section-title p{color:var(--gray);max-width:640px;margin:1.3rem auto 0}
+/* Showreel (lecteur @remotion/player chargé à l'approche de la section) */
+#showreel-section{padding-top:3rem}
+.reel-frame{position:relative;max-width:1040px;margin:0 auto;padding:10px;border-radius:26px;background:linear-gradient(135deg,rgba(57,160,232,.35),rgba(41,40,95,.35));box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.reel-player{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b1120}
+.reel-ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#94a3b8;font-size:.95rem;text-align:center;padding:1rem}
+.reel-ph span.play{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:var(--accent);color:#fff;font-size:1.4rem;box-shadow:0 0 0 10px rgba(22,139,203,.18)}
+.reel-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.3rem;color:var(--gray);font-size:.9rem}
+.reel-meta i{color:var(--accent-l);margin-right:.4rem}
 
 /* Effet lumière au survol */
 .spot{position:relative;overflow:hidden}
@@ -426,7 +434,23 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
    </div>
   </div>
  </div>
- <a href="#a-propos" class="scroll-hint" aria-label="Défiler vers la suite"></a>
+ <a href="#showreel-section" class="scroll-hint" aria-label="Défiler vers la suite"></a>
+</section>
+
+<section id="showreel-section" aria-labelledby="showreel-title">
+ <div class="container">
+  <div class="section-title reveal">
+   <span class="eyebrow">Showreel</span>
+   <h2 id="showreel-title">Mon travail en 37 secondes</h2>
+   <p>Mes projets, ma façon de travailler et comment me joindre, racontés de ma propre voix.</p>
+  </div>
+  <div class="reel-frame reveal r-zoom">
+   <div class="reel-player" id="showreel" data-audio="showreel/voix-off.mp3">
+    <div class="reel-ph"><span class="play"><i class="fas fa-play"></i></span>Chargement du showreel…</div>
+   </div>
+  </div>
+  <div class="reel-meta reveal"><span><i class="fas fa-closed-captioning"></i>Sous-titré</span><span><i class="fas fa-microphone"></i>Raconté de ma voix</span></div>
+ </div>
 </section>
 
 <section id="a-propos">
@@ -944,6 +968,16 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
 
   var seen=false;try{seen=sessionStorage.getItem('koumeTeaser')==='1'}catch(e){}
   if(!seen)setTimeout(function(){if(!win.classList.contains('open')){teaser.classList.add('show');toggle.classList.add('notify');setTimeout(function(){teaser.classList.remove('show')},9000)}},6000);
+})();
+</script>
+<script>
+/* Showreel : le lecteur (React + Remotion, ~700 Ko) n'est chargé qu'à l'approche de la section */
+(function(){
+ var box=document.getElementById('showreel');if(!box)return;
+ var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='showreel/showreel-player.js';s.defer=true;s.onerror=function(){box.querySelector('.reel-ph').lastChild.textContent='Le showreel n’a pas pu se charger.'};document.body.appendChild(s);}
+ function watch(){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){load();io.disconnect();}},{rootMargin:'300px 0px'});io.observe(box);}else load();}
+ /* après le chargement complet de la page, pour ne pas ralentir l'affichage de l'accueil */
+ if(document.readyState==='complete')setTimeout(watch,400);else window.addEventListener('load',function(){setTimeout(watch,400);});
 })();
 </script>
 </body>
