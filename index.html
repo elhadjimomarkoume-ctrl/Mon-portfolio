@@ -44,11 +44,11 @@ header.hide{transform:translateY(-100%)}
 .logo img{display:block;width:auto;height:52px;max-width:190px;object-fit:contain;transition:transform .4s var(--ease)}
 .logo:hover img{transform:scale(1.05) rotate(-2deg)}
 footer .logo img{height:58px}
-nav ul{display:flex;gap:1.9rem;list-style:none;align-items:center}
-nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:.95rem;position:relative;transition:color .3s}
-nav a:hover,nav a.active{color:#fff}
-nav a:not(.nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--sky));transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
-nav a:not(.nav-cta):hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
+header nav ul{display:flex;gap:1.9rem;list-style:none;align-items:center}
+header nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:.95rem;position:relative;transition:color .3s}
+header nav a:hover,header nav a.active{color:#fff}
+header nav a:not(.nav-cta)::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--sky));transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+header nav a:not(.nav-cta):hover::after,header nav a.active::after{transform:scaleX(1);transform-origin:left}
 .nav-cta{padding:.55rem 1.3rem;border-radius:50px;border:1.5px solid var(--accent-l);color:#fff;transition:var(--t)}
 .nav-cta:hover{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 24px rgba(var(--a),.4)}
 .menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;width:44px;height:44px;border-radius:12px}
@@ -242,11 +242,38 @@ textarea.form-control{min-height:140px;resize:vertical}
 #formMessage.error{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
 
 /* Footer */
-footer{background:#060a14;padding:3.5rem 0 2rem;border-top:1px solid rgba(var(--al),.12);text-align:center}
-.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 2rem;list-style:none;margin:1.4rem 0}
-.footer-links a{color:var(--gray);text-decoration:none;transition:color .3s}
-.footer-links a:hover{color:var(--accent-l)}
-.copyright{color:#64748b;font-size:.9rem;margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.06)}
+footer{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(var(--a),.14),transparent 60%),#060a14;padding:0 0 1.6rem;overflow:hidden}
+footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--al),.6),transparent)}
+.footer-cta{position:relative;display:grid;grid-template-columns:1.4fr auto;gap:2rem;align-items:center;margin:4.5rem 0 4rem;padding:2.6rem 2.8rem;border-radius:1.6rem;overflow:hidden;background:linear-gradient(120deg,rgba(var(--a),.28),rgba(41,40,95,.7));border:1px solid rgba(var(--al),.35);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.footer-cta::after{content:'';position:absolute;width:320px;height:320px;right:-90px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(143,211,255,.25),transparent 65%);animation:drift3 12s ease-in-out infinite alternate;pointer-events:none}
+.footer-cta h2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.2;color:#fff;margin:.4rem 0 .6rem}
+.footer-cta p{color:var(--soft);max-width:520px}
+.footer-cta-btns{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.8rem}
+.footer-cta-btns .wa-btn{margin-top:0;padding:.95rem 1.7rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.1fr 1.4fr;gap:2.5rem;padding-bottom:3rem}
+.footer-brand .logo img{height:58px}
+.footer-brand p{color:var(--gray);font-size:.94rem;margin:1.1rem 0 1.4rem;max-width:330px}
+.footer-social{display:flex;gap:.6rem}
+.footer-social a{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--soft);text-decoration:none;background:rgba(var(--al),.08);border:1px solid rgba(var(--al),.2);transition:var(--t)}
+.footer-social a:hover{color:#fff;background:var(--accent);border-color:var(--accent);transform:translateY(-4px)}
+.footer-col h3{color:#fff;font-size:1rem;margin-bottom:1.1rem;position:relative;padding-bottom:.6rem}
+.footer-col h3::after{content:'';position:absolute;left:0;bottom:0;width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--sky))}
+.footer-col ul{list-style:none;display:grid;gap:.55rem}
+.footer-col a{color:var(--gray);text-decoration:none;font-size:.94rem;transition:color .3s,padding .3s}
+.footer-col ul:not(.footer-contact) a:hover{color:var(--accent-l);padding-left:6px}
+.footer-contact li{display:flex;gap:.7rem;align-items:flex-start;color:var(--gray);font-size:.92rem;line-height:1.5}
+.footer-contact i{color:var(--accent-l);width:16px;margin-top:.25rem;text-align:center}
+.footer-contact a{word-break:break-all}
+.footer-contact a:hover{color:var(--accent-l)}
+.footer-status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.35rem .8rem;border-radius:50px;font-size:.8rem;color:#86efac;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3)}
+.footer-status i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:ping 2s infinite}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.5rem 84px 0 0;border-top:1px solid rgba(255,255,255,.07);color:#64748b;font-size:.86rem}
+.footer-bottom .fa-heart{color:#ef4444;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+.to-top{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none;background:rgba(var(--al),.12);border:1px solid rgba(var(--al),.3);transition:var(--t)}
+.to-top:hover{background:var(--accent);transform:translateY(-4px)}
+@media (max-width:980px){.footer-cta{grid-template-columns:1fr;padding:2.2rem 1.8rem}.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem 1.2rem}.footer-brand,.footer-grid>.footer-col:last-child{grid-column:1/-1}.footer-col a{font-size:.9rem}.footer-bottom{flex-direction:column;text-align:center;padding:1.5rem 0 4.5rem}.footer-cta{margin-top:3.5rem}.footer-cta-btns{flex-direction:column}.footer-cta-btns>*{justify-content:center}}
 
 /* Boutons flottants */
 .wa-float,.chat-toggle{position:fixed;right:26px;width:58px;height:58px;border-radius:50%;color:#fff;display:grid;place-items:center;z-index:999;box-shadow:0 10px 25px rgba(0,0,0,.35);transition:transform .35s var(--ease)}
@@ -305,7 +332,7 @@ footer{background:#060a14;padding:3.5rem 0 2rem;border-top:1px solid rgba(var(--
 .js .reveal.in{opacity:1;transform:none}
 
 /* Responsive */
-@media (max-width:1100px) and (min-width:769px){nav ul{gap:1.25rem}nav a{font-size:.9rem}}
+@media (max-width:1100px) and (min-width:769px){header nav ul{gap:1.25rem}header nav a{font-size:.9rem}}
 @media (max-width:980px){
  .hero-grid,.about,.contact{grid-template-columns:1fr;gap:3rem}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}.steps::before{display:none}
@@ -319,11 +346,11 @@ footer{background:#060a14;padding:3.5rem 0 2rem;border-top:1px solid rgba(var(--
  .logo img{height:43px;max-width:155px}
  .menu-btn{display:block}
  .services-grid{grid-template-columns:1fr}
- nav ul{display:none;position:absolute;inset:100% 0 auto 0;background:rgba(11,17,32,.97);backdrop-filter:blur(14px);flex-direction:column;gap:0;padding:1rem 0 1.6rem;border-bottom:1px solid rgba(var(--al),.2)}
- nav ul.active{display:flex;animation:menuIn .4s var(--ease)}
+ header nav ul{display:none;position:absolute;inset:100% 0 auto 0;background:rgba(11,17,32,.97);backdrop-filter:blur(14px);flex-direction:column;gap:0;padding:1rem 0 1.6rem;border-bottom:1px solid rgba(var(--al),.2)}
+ header nav ul.active{display:flex;animation:menuIn .4s var(--ease)}
  @keyframes menuIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
- nav li{width:100%;text-align:center}nav a{display:block;padding:.85rem;font-size:1.08rem}
- nav a:not(.nav-cta)::after{display:none}
+ header nav li{width:100%;text-align:center}header nav a{display:block;padding:.85rem;font-size:1.08rem}
+ header nav a:not(.nav-cta)::after{display:none}
  .nav-cta{display:inline-block;margin-top:.6rem}
  section{padding:5rem 0}.hero{padding:7rem 0 4rem}.contact-form{padding:1.8rem 1.3rem}
  .project-list{grid-template-columns:1fr}.project-media{min-height:220px}
@@ -562,11 +589,58 @@ footer{background:#060a14;padding:3.5rem 0 2rem;border-top:1px solid rgba(var(--
 
 <footer>
  <div class="container">
-  <a href="#accueil" class="logo" style="justify-content:center" aria-label="Koume.dev — Accueil"><img src="logo-koume-dev.png" alt="koume.dev" loading="lazy"></a>
-  <ul class="footer-links">
-   <li><a href="#accueil">Accueil</a></li><li><a href="#a-propos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#projets">Projets</a></li><li><a href="#methode">Méthode</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
-  </ul>
-  <p class="copyright">&copy; <span id="year">2026</span> Elhadji Momar — Concepteur de sites web, Dakar. Tous droits réservés.</p>
+  <div class="footer-cta reveal r-zoom">
+   <div>
+    <span class="eyebrow">Un projet en tête ?</span>
+    <h2>Donnons vie à votre idée, ensemble.</h2>
+    <p>Site vitrine, boutique en ligne ou outil de gestion : décrivez votre besoin, je vous réponds rapidement.</p>
+   </div>
+   <div class="footer-cta-btns">
+    <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Démarrer un projet</a>
+    <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/221775269220?text=Bonjour%20Elhadji%2C%20je%20souhaite%20discuter%20d%E2%80%99un%20projet."><i class="fab fa-whatsapp"></i> WhatsApp</a>
+   </div>
+  </div>
+
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a href="#accueil" class="logo" aria-label="Koume.dev — Accueil"><img src="logo-koume-dev.png" alt="koume.dev" loading="lazy"></a>
+    <p>Concepteur de sites web à Dakar. Des sites modernes, rapides et adaptés au mobile, et des outils de gestion pensés pour les vrais besoins.</p>
+    <div class="footer-social">
+     <a href="https://wa.me/221775269220" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+     <a href="mailto:elhadjimomar.koume@unchk.edu.sn" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+     <a href="tel:+221775269220" aria-label="Téléphone"><i class="fas fa-phone"></i></a>
+     <a href="https://github.com/elhadjimomarkoume-ctrl" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+   </div>
+   <nav class="footer-col" aria-label="Navigation du pied de page">
+    <h3>Navigation</h3>
+    <ul>
+     <li><a href="#a-propos">À propos</a></li><li><a href="#services">Services</a></li><li><a href="#projets">Projets</a></li><li><a href="#methode">Méthode</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+   </nav>
+   <div class="footer-col">
+    <h3>Services</h3>
+    <ul>
+     <li><a href="#services">Création de sites web</a></li><li><a href="#services">Boutiques en ligne</a></li><li><a href="#services">Refonte de site</a></li><li><a href="#services">Optimisation &amp; SEO</a></li><li><a href="#services">Outils de gestion</a></li><li><a href="#services">Tests &amp; automatisation</a></li>
+    </ul>
+   </div>
+   <div class="footer-col">
+    <h3>Contact</h3>
+    <ul class="footer-contact">
+     <li><i class="fas fa-location-dot"></i><span>Dakar, Sénégal</span></li>
+     <li><i class="fas fa-phone"></i><a href="tel:+221775269220">+221 77 526 92 20</a></li>
+     <li><i class="fas fa-envelope"></i><a href="mailto:elhadjimomar.koume@unchk.edu.sn">elhadjimomar.koume@unchk.edu.sn</a></li>
+     <li><i class="fas fa-clock"></i><span>Lun – Ven : 9h – 18h<br>Sam : 10h – 14h</span></li>
+    </ul>
+    <span class="footer-status"><i></i> Disponible pour de nouveaux projets</span>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <p>&copy; <span id="year">2026</span> Elhadji Momar Koume — koume.dev. Tous droits réservés.</p>
+   <p>Conçu et développé à Dakar avec <i class="fas fa-heart" aria-label="passion"></i></p>
+   <a href="#accueil" class="to-top" aria-label="Revenir en haut de la page"><i class="fas fa-arrow-up"></i></a>
+  </div>
  </div>
 </footer>
 
@@ -627,7 +701,7 @@ footer{background:#060a14;padding:3.5rem 0 2rem;border-top:1px solid rgba(var(--
   else counters.forEach(runCount);
 
   /* Lien actif dans le menu */
-  var links=document.querySelectorAll('nav a[href^="#"]:not(.nav-cta)');
+  var links=document.querySelectorAll('#navMenu a[href^="#"]:not(.nav-cta)');
   var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
 
