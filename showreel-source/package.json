@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "build:recorder": "esbuild player/recorder.tsx --bundle --minify --format=iife --target=es2019 --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/enregistrer.js",
     "caler": "python scripts/caler.py public/voix-off.wav",
-    "caler:reset": "python scripts/caler.py --reset"
+    "caler:reset": "python scripts/caler.py --reset",
+    "render:vertical": "remotion render src/index.ts ShowreelVertical out/showreel-vertical.mp4 --codec=h264 --crf=17"
   },
   "dependencies": {
     "@remotion/google-fonts": "^4.0.548",

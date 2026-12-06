@@ -2,18 +2,19 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, FONTS} from '../theme';
 import {PROJECTS} from '../content';
-import {DirBlur, clamp, ease, springVelocity} from '../components/fx';
+import {DirBlur, clamp, ease, springVelocity, useLayout} from '../components/fx';
 import {ProjectVisual} from '../components/mockups';
 import {cue, sceneFrames} from '../timeline';
 
-const COLS = 5;
-const ROWS = 4;
 const SCALE = 0.34;
 
 /* Scène 3 (0:14 – 0:17) — Dézoom sur la grille de projets, « MOI. » géant */
 export const Scene3Moi: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const {W, H, v: vert} = useLayout();
+  const COLS = vert ? 3 : 5;
+  const ROWS = vert ? 7 : 4;
   const moiAt = cue('s3', 9) + 14; // « Tout ça, c'est moi… »
   const dur = sceneFrames('s3').duration;
   const zoom = interpolate(f, [0, 46], [2.6, 1.08], {...clamp, easing: ease}) - f * 0.0004;
@@ -22,8 +23,8 @@ export const Scene3Moi: React.FC = () => {
 
   // Sortie : une forme arrondie claire s'étire jusqu'à remplir l'écran (raccord scène 4)
   const out = spring({frame: f - (dur - 30), fps, config: {damping: 20, stiffness: 140, mass: 0.7}});
-  const ow = interpolate(out, [0, 1], [0, 1920 + 200]);
-  const oh = interpolate(out, [0, 1], [60, 1080 + 200]);
+  const ow = interpolate(out, [0, 1], [0, W + 200]);
+  const oh = interpolate(out, [0, 1], [60, H + 200]);
 
   const cw = 860 * SCALE;
   const ch = 560 * SCALE;
@@ -33,7 +34,7 @@ export const Scene3Moi: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: COLORS.bg, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 960 - gridW / 2, top: 540 - gridH / 2, width: gridW, height: gridH, transform: `scale(${zoom})`, transformOrigin: '50% 50%'}}>
+      <div style={{position: 'absolute', left: W / 2 - gridW / 2, top: H / 2 - gridH / 2, width: gridW, height: gridH, transform: `scale(${zoom})`, transformOrigin: '50% 50%'}}>
         {Array.from({length: COLS * ROWS}).map((_, k) => {
           const pr = PROJECTS[(k * 3 + Math.floor(k / COLS)) % PROJECTS.length];
           const col = k % COLS;
@@ -54,7 +55,7 @@ export const Scene3Moi: React.FC = () => {
             style={{
               fontFamily: FONTS.display,
               fontWeight: 900,
-              fontSize: 430,
+              fontSize: vert ? 330 : 430,
               letterSpacing: '-0.04em',
               lineHeight: 1,
               color: COLORS.accent,
@@ -67,7 +68,7 @@ export const Scene3Moi: React.FC = () => {
           </div>
         </DirBlur>
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 960 - ow / 2, top: 540 - oh / 2, width: ow, height: oh, borderRadius: interpolate(out, [0, 1], [30, 0]), background: COLORS.light}} />
+      <div style={{position: 'absolute', left: W / 2 - ow / 2, top: H / 2 - oh / 2, width: ow, height: oh, borderRadius: interpolate(out, [0, 1], [30, 0]), background: COLORS.light}} />
     </AbsoluteFill>
   );
 };

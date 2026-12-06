@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, FONTS, SPRING} from '../theme';
 import {IDENTITY} from '../content';
-import {KineticWords, clamp, ease} from '../components/fx';
+import {KineticWords, clamp, ease, useLayout} from '../components/fx';
 import {Phone} from '../components/mockups';
 import {cue, sceneFrames} from '../timeline';
 
@@ -84,6 +84,7 @@ const Chat: React.FC<{f: number; fps: number}> = ({f, fps}) => {
 export const Scene8Contact: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const {W, v} = useLayout();
   const c22 = cue('s8', 22); // « Écris-moi sur WhatsApp. »
   const c23 = cue('s8', 23); // « Le numéro est juste là. »
   const dur = sceneFrames('s8').duration;
@@ -95,33 +96,33 @@ export const Scene8Contact: React.FC = () => {
 
   return (
     <AbsoluteFill style={{background: COLORS.bg, overflow: 'hidden'}}>
-      <div style={{position: 'absolute', left: 250 + (1 - phoneIn) * 900, top: 150, transform: `rotate(${(1 - phoneIn) * -6}deg)`}}>
+      <div style={{position: 'absolute', left: (v ? 403 : 250) + (1 - phoneIn) * 900, top: v ? 870 : 150, transformOrigin: '0 0', transform: `rotate(${(1 - phoneIn) * -6}deg) scale(${v ? 0.72 : 1})`}}>
         <Phone>
           <Chat f={f} fps={fps} />
         </Phone>
       </div>
-      <div style={{position: 'absolute', left: 780, top: 260}}>
+      <div style={{position: 'absolute', left: v ? 90 : 780, top: v ? 250 : 260}}>
         <div style={{fontFamily: FONTS.mono, fontSize: 26, letterSpacing: '.16em', color: COLORS.accent, opacity: interpolate(f, [8, 20], [0, 1], clamp)}}>
           {IDENTITY.whatsappLabel}
         </div>
         <div style={{marginTop: 14}}>
-          <KineticWords text="ÉCRIS-MOI." delay={c22 + 6} stagger={6} size={150} />
+          <KineticWords text="ÉCRIS-MOI." delay={c22 + 6} stagger={6} size={v ? 130 : 150} />
         </div>
         <div style={{position: 'relative', marginTop: 40, display: 'inline-block'}}>
-          <div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: 92, letterSpacing: '-0.01em', color: COLORS.white, opacity: num, transform: `translateY(${(1 - num) * 40}px)`, whiteSpace: 'nowrap'}}>
+          <div style={{fontFamily: FONTS.display, fontWeight: 900, fontSize: v ? 84 : 92, letterSpacing: '-0.01em', color: COLORS.white, opacity: num, transform: `translateY(${(1 - num) * 40}px)`, whiteSpace: 'nowrap'}}>
             {IDENTITY.phone}
           </div>
-          <svg width="1000" height="40" viewBox="0 0 1000 40" style={{position: 'absolute', left: 0, top: 112}}>
+          <svg width={v ? 860 : 1000} height="40" viewBox="0 0 1000 40" preserveAspectRatio="none" style={{position: 'absolute', left: 0, top: v ? 102 : 112}}>
             <path d="M4 26 C 220 8, 520 34, 990 14" fill="none" stroke={COLORS.accent} strokeWidth="10" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - line} />
           </svg>
-          <svg width="240" height="220" viewBox="0 0 240 220" style={{position: 'absolute', right: -230, top: -120}}>
+          <svg width="240" height="220" viewBox="0 0 240 220" style={v ? {position: 'absolute', left: 560, top: 110, transform: 'scale(0.75) scaleY(-1)'} : {position: 'absolute', right: -230, top: -120}}>
             <path d="M200 10 C 230 120, 150 180, 40 190" fill="none" stroke={COLORS.white} strokeWidth="8" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - arrow} />
             <path d="M70 160 L36 191 L76 210" fill="none" stroke={COLORS.white} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity={arrow > 0.95 ? 1 : 0} />
           </svg>
         </div>
       </div>
       {/* Sortie : rectangle arrondi d'accent depuis la droite (raccord scène 9) */}
-      <div style={{position: 'absolute', top: 0, bottom: 0, left: 1920 * (1 - out), width: 1920, background: COLORS.accent, borderRadius: `${(1 - out) * 120}px 0 0 ${(1 - out) * 120}px`}} />
+      <div style={{position: 'absolute', top: 0, bottom: 0, left: W * (1 - out), width: W, background: COLORS.accent, borderRadius: `${(1 - out) * 120}px 0 0 ${(1 - out) * 120}px`}} />
     </AbsoluteFill>
   );
 };

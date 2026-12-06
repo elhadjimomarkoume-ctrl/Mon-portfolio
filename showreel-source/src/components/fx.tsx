@@ -6,6 +6,12 @@ import {HITS, SCENES, SUBTITLES, DURATION, FPS} from '../timeline';
 /* Réglages d'effets (le lecteur web peut alléger les plus coûteux) */
 export const FX = {grain: true, blur: true};
 
+/* Format de la composition : v = vertical (téléphone, 1080×1920) */
+export const useLayout = () => {
+  const {width, height} = useVideoConfig();
+  return {W: width, H: height, v: height > width};
+};
+
 /* Progression ressort à partir d'un délai (en images) */
 export const useSp = (delay = 0, config = SPRING) => {
   const frame = useCurrentFrame();
@@ -168,6 +174,7 @@ export const HUD: React.FC<{title: string}> = ({title}) => {
  * Pastille sombre semi-opaque : lisible sur toutes les scènes (sombre, claire, accent). */
 export const Subtitles: React.FC<{size?: number}> = ({size = 40}) => {
   const frame = useCurrentFrame();
+  const {W, v} = useLayout();
   const t = frame / FPS;
   const sub = SUBTITLES.find((s) => t >= s.from && t < s.to);
   if (!sub) return null;
@@ -175,14 +182,14 @@ export const Subtitles: React.FC<{size?: number}> = ({size = 40}) => {
   const p = spring({frame: local, fps: FPS, config: {damping: 18, stiffness: 260, mass: 0.5}});
   const parts = sub.text.split('*');
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: size > 50 ? 70 : 92, display: 'flex', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: v ? 400 : size > 50 ? 70 : 92, display: 'flex', justifyContent: 'center'}}>
       <div
         style={{
           fontFamily: FONTS.display,
           fontWeight: 700,
           fontSize: size,
           lineHeight: 1.2,
-          maxWidth: 1700,
+          maxWidth: W - 220,
           textAlign: 'center',
           color: COLORS.white,
           padding: `${size * 0.25}px ${size * 0.7}px ${size * 0.3}px`,

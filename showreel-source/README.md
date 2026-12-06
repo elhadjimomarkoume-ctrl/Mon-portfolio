@@ -71,7 +71,7 @@ npm run studio
 npm run render
 ```
 
-`npm run render` écrit `out/showreel.mp4` (H.264, CRF 17). Au premier export, Remotion télécharge son navigateur de rendu (Chrome Headless Shell).
+`npm run render` écrit `out/showreel.mp4` (H.264, CRF 17). Version téléphone 9:16 (1080×1920, chaque scène recomposée) : `npm run render:vertical` → `out/showreel-vertical.mp4`. Au premier export, Remotion télécharge son navigateur de rendu (Chrome Headless Shell).
 
 ## Mettre à jour le portfolio (ce dépôt)
 

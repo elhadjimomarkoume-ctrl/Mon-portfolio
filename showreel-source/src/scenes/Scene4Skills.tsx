@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, FONTS, SPRING} from '../theme';
 import {SKILLS} from '../content';
-import {clamp, ease} from '../components/fx';
+import {clamp, ease, useLayout} from '../components/fx';
 import {cue, sceneFrames} from '../timeline';
 
 const DesignIcon: React.FC<{t: number}> = ({t}) => {
@@ -58,13 +58,14 @@ const TestsIcon: React.FC<{t: number}> = ({t}) => (
 export const Scene4Skills: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const {v} = useLayout();
   const starts = [cue('s4', 10) - 2, cue('s4', 11) - 2, cue('s4', 12) - 2]; // le design / le code / les tests
   const dur = sceneFrames('s4').duration;
   const out = interpolate(f, [dur - 16, dur], [0, 1], {...clamp, easing: ease});
 
   return (
     <AbsoluteFill style={{background: COLORS.light}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', justifyContent: 'center', gap: 60}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: v ? 330 : 250, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 60, rowGap: 50, padding: v ? '0 60px' : 0}}>
         {SKILLS.map((sk, k) => {
           const t = f - starts[k];
           const p = spring({frame: t, fps, config: SPRING});

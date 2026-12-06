@@ -2,13 +2,14 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COLORS, FONTS, SPRING} from '../theme';
 import {IDENTITY} from '../content';
-import {DirBlur, clamp, springVelocity} from '../components/fx';
+import {DirBlur, clamp, springVelocity, useLayout} from '../components/fx';
 import {cue} from '../timeline';
 
 /* Scène 9 (0:38 – 0:40) — Signature finale sur aplat d'accent */
 export const Scene9Outro: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const {v: vert} = useLayout();
   const cfg = {damping: 15, stiffness: 170, mass: 0.7};
   const c25 = cue('s9', 25); // « Moi, c'est Elhadji Momar. »
   const name = spring({frame: f - (c25 - 2), fps, config: cfg});
@@ -26,7 +27,8 @@ export const Scene9Outro: React.FC = () => {
           style={{
             fontFamily: FONTS.display,
             fontWeight: 900,
-            fontSize: 190,
+            fontSize: vert ? 170 : 190,
+            textAlign: 'center',
             letterSpacing: '-0.04em',
             lineHeight: 1,
             color: COLORS.bg,
@@ -35,7 +37,7 @@ export const Scene9Outro: React.FC = () => {
             transform: `translateX(${(1 - name) * -260}px)`,
           }}
         >
-          {IDENTITY.displayName}
+          {vert ? IDENTITY.displayName.split(' ').map((w) => <div key={w}>{w}</div>) : IDENTITY.displayName}
         </div>
       </DirBlur>
       <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 46}}>
