@@ -98,7 +98,7 @@ header nav a:not(.nav-cta):hover::after,header nav a.active::after{transform:sca
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes spin{to{--ang:360deg}}
 .photo-inner::after{content:'';position:absolute;inset:18px -18px -18px 18px;border:2px solid rgba(var(--al),.45);border-radius:1.6rem;z-index:0;transform:translateZ(-20px)}
-.photo-inner img{position:relative;z-index:1;width:100%;display:block;border-radius:1.6rem;box-shadow:0 25px 60px rgba(0,0,0,.5);aspect-ratio:4/5;object-fit:cover;object-position:top}
+.photo-inner img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:1.6rem;box-shadow:0 25px 60px rgba(0,0,0,.5);aspect-ratio:4/5;object-fit:cover;object-position:top}
 .float-tag{position:absolute;z-index:2;background:rgba(15,23,42,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(var(--al),.35);padding:.7rem 1.1rem;border-radius:14px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:.6rem;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite;transform:translateZ(40px)}
 .float-tag i{color:var(--accent-l)}
 .tag1{left:-28px;bottom:70px}.tag2{right:-20px;top:52%;animation-delay:-2.5s}
@@ -123,12 +123,20 @@ section{padding:7rem 0;position:relative}
 
 /* À propos */
 #a-propos{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:center}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:center}
+.about-photo{position:relative;max-width:420px;width:100%;justify-self:center}
+.about-photo::before{content:'';position:absolute;inset:-18px 18px 18px -18px;border-radius:1.6rem;border:2px solid rgba(var(--al),.35);background:linear-gradient(135deg,rgba(var(--a),.18),transparent 60%)}
+.about-photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:1.4rem;box-shadow:0 24px 55px rgba(0,0,0,.45);transition:transform .8s var(--ease)}
+.about-photo:hover img{transform:scale(1.02)}
+.about-photo figcaption{position:absolute;left:-14px;bottom:28px;display:flex;flex-direction:column;padding:.75rem 1.1rem;border-radius:14px;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(var(--al),.35);box-shadow:0 12px 30px rgba(0,0,0,.4);line-height:1.35;animation:float 6s ease-in-out infinite}
+.about-photo figcaption strong{color:#fff;font-size:.95rem}
+.about-photo figcaption span{color:var(--accent-l);font-size:.8rem;font-weight:500}
+.about .about-list{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
 .about h3{font-family:'Playfair Display',serif;font-size:2rem;color:#fff;margin-bottom:1.2rem;line-height:1.25}
 .about p{color:var(--soft);margin-bottom:1.3rem}
 .about-list{list-style:none;display:grid;gap:1.1rem}
 .about-list li{display:flex;gap:1rem;align-items:flex-start;background:var(--card);border:1px solid rgba(var(--al),.16);border-radius:var(--radius);padding:1.2rem 1.4rem;transition:var(--t)}
-.about-list li:hover{border-color:rgba(var(--al),.6);transform:translateX(8px)}
+.about-list li:hover{border-color:rgba(var(--al),.6);transform:translateY(-5px)}
 .about-list i{color:var(--accent-l);font-size:1.4rem;margin-top:.2rem;width:28px;text-align:center}
 .about-list strong{display:block;color:#fff}
 .about-list span{color:var(--gray);font-size:.95rem}
@@ -355,6 +363,8 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
  section{padding:5rem 0}.hero{padding:7rem 0 4rem}.contact-form{padding:1.8rem 1.3rem}
  .project-list{grid-template-columns:1fr}.project-media{min-height:220px}
  .stats{grid-template-columns:1fr;gap:.8rem;margin-top:3rem}
+ .about .about-list{grid-template-columns:1fr}
+ .about-photo{max-width:300px}.about-photo figcaption{left:-8px;bottom:18px}
  .service-card{padding:1.5rem 1.3rem;grid-template-columns:54px 1fr}.service-icon{width:54px;height:54px;font-size:1.3rem}
  .wa-float,.chat-toggle{right:16px;width:52px;height:52px}.wa-float{bottom:16px}.chat-toggle{bottom:80px}
  .chat-teaser{right:78px;bottom:86px}
@@ -410,7 +420,7 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
   </div>
   <div class="photo-wrap" id="photoWrap">
    <div class="photo-inner" id="photoInner">
-    <img src="photo-elhadji.jpg" alt="Elhadji Momar, concepteur de sites web" fetchpriority="high"/>
+    <img src="photo-accueil.jpg" alt="Elhadji Momar, concepteur de sites web, en costume bleu marine" width="800" height="1000" fetchpriority="high"/>
     <div class="float-tag tag1"><i class="fas fa-code"></i> Concepteur web</div>
     <div class="float-tag tag2"><i class="fas fa-pen-ruler"></i> Design moderne</div>
    </div>
@@ -426,7 +436,11 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
    <h2>Qui suis-je ?</h2>
   </div>
   <div class="about">
-   <div class="reveal r-left">
+   <figure class="about-photo reveal r-left">
+    <img src="photo-elhadji.jpg" alt="Elhadji Momar Koume, souriant, en costume bleu marine" loading="lazy" width="440" height="550"/>
+    <figcaption><strong>Elhadji Momar Koume</strong><span>Concepteur web · Dakar</span></figcaption>
+   </figure>
+   <div class="reveal r-right">
     <h3>Votre présence en ligne, conçue avec soin</h3>
     <p>Je suis Elhadji Momar, concepteur de sites web basé à Dakar. Je transforme vos idées en sites clairs, modernes et faciles à utiliser, pensés pour mettre votre activité en valeur sur ordinateur comme sur téléphone.</p>
     <p>Passionné par l’innovation technologique, je m’intéresse autant au design qu’au code : chaque projet est construit sur mesure, avec des pages rapides, un rendu professionnel et une vraie attention portée à vos objectifs.</p>
@@ -434,9 +448,9 @@ footer::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;backgrou
     <a href="#contact" class="btn">Parlons de votre projet <i class="fas fa-arrow-right"></i></a>
    </div>
    <ul class="about-list">
-    <li class="reveal r-right spot"><i class="fas fa-palette"></i><div><strong>Design soigné</strong><span>Une identité visuelle moderne qui inspire confiance.</span></div></li>
-    <li class="reveal r-right spot"><i class="fas fa-gauge-high"></i><div><strong>Performance</strong><span>Des pages légères, rapides et bien référencées.</span></div></li>
-    <li class="reveal r-right spot"><i class="fas fa-handshake"></i><div><strong>Accompagnement</strong><span>Un échange direct, de l’idée à la mise en ligne.</span></div></li>
+    <li class="reveal spot"><i class="fas fa-palette"></i><div><strong>Design soigné</strong><span>Une identité visuelle moderne qui inspire confiance.</span></div></li>
+    <li class="reveal spot"><i class="fas fa-gauge-high"></i><div><strong>Performance</strong><span>Des pages légères, rapides et bien référencées.</span></div></li>
+    <li class="reveal spot"><i class="fas fa-handshake"></i><div><strong>Accompagnement</strong><span>Un échange direct, de l’idée à la mise en ligne.</span></div></li>
    </ul>
   </div>
   <div class="stats">
